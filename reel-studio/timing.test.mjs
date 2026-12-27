@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {prepareLayer,framePath} from './timing.mjs';
+const l={folder:'mouth',offsetSeconds:1};
+const cue={value:'A',start:0,end:0.5};
+prepareLayer(l,{mouthCues:[cue,{value:'B',start:0.5,end:1}]});
+assert.deepEqual([0,1,1.5,2].map(t=>framePath(l,0,t)),['mouth/X.png','mouth/A.png','mouth/B.png','mouth/X.png']);
+assert.throws(()=>prepareLayer(l,{mouthCues:[cue,cue]}));
+const anim={files:['a','b'],fps:12};
+assert.equal(framePath(anim,2/12,0),'a');
+assert.equal(framePath({...anim,loop:false},2/12,0),'b');

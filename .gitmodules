@@ -1,0 +1,30 @@
+[submodule "reel-studio/sources/opentoonz"]
+	path = reel-studio/sources/opentoonz
+	url = https://github.com/opentoonz/opentoonz.git
+[submodule "reel-studio/sources/krita"]
+	path = reel-studio/sources/krita
+	url = https://github.com/KDE/krita.git
+[submodule "reel-studio/sources/blender"]
+	path = reel-studio/sources/blender
+	url = https://github.com/blender/blender.git
+[submodule "reel-studio/sources/kdenlive"]
+	path = reel-studio/sources/kdenlive
+	url = https://github.com/KDE/kdenlive.git
+[submodule "reel-studio/sources/audacity"]
+	path = reel-studio/sources/audacity
+	url = https://github.com/audacity/audacity.git
+[submodule "reel-studio/sources/rhubarb-lip-sync"]
+	path = reel-studio/sources/rhubarb-lip-sync
+	url = https://github.com/DanielSWolf/rhubarb-lip-sync.git
+[submodule "reel-studio/sources/Real-ESRGAN"]
+	path = reel-studio/sources/Real-ESRGAN
+	url = https://github.com/xinntao/Real-ESRGAN.git
+[submodule "reel-studio/sources/ComfyUI"]
+	path = reel-studio/sources/ComfyUI
+	url = https://github.com/Comfy-Org/ComfyUI.git
+[submodule "reel-studio/sources/nijiGPen"]
+	path = reel-studio/sources/nijiGPen
+	url = https://github.com/chsh2/nijiGPen.git
+[submodule "reel-studio/sources/storytools"]
+	path = reel-studio/sources/storytools
+	url = https://github.com/Pullusb/storytools.git

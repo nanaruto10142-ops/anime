@@ -2,6 +2,29 @@
 
 This is a vertical compositor for original animation. It combines Anime.js 5.1 camera easing, Canvas drawing, simplex-noise scenery and FFmpeg CPU encoding. It includes a six-second silent eclipse demo. You supply character drawings or animation frames, dialogue and any music you have rights to use. It does not generate character performances or post to Instagram.
 
+## Windows 11 quick start
+
+Download the ink-reels branch ZIP, extract it and enter reel-studio. Run Setup.cmd. Choose 1 for the renderer, 2 for hand-drawn production or 3 for the full set including Blender and optional AI software. WinGet checks installed packages first and may ask for approval. Review any prompts. It installs current packaged builds independently of the source snapshots. It does not install models, Blender add-ons, Rhubarb or Real-ESRGAN. Publish.cmd is a legacy publishing helper. Skip it.
+
+Run Render.cmd to check the eclipse demo. For your first original reel, duplicate the folder without node_modules or exports. On an 8 GB GPU, preview one shot at a time at half resolution, close other GPU-intensive apps and reserve full resolution for the final cut. The compositor uses CPU encoding.
+
+## Ten source repositories
+
+The sources directory contains pinned Git submodules. GitHub ZIP downloads omit the submodule contents. The renderer works without them. To inspect one source checkout from a Git clone on this branch, run `git submodule update --init --depth 1 -- reel-studio/sources/storytools` from the root. Each project has its own license.
+
+| Project | Use | Setup |
+| --- | --- | --- |
+| [Krita](https://github.com/KDE/krita) | Design the character sheet, palette and layered backgrounds | 2 or 3 |
+| [OpenToonz](https://github.com/opentoonz/opentoonz) | Draw key poses and in-betweens, export PNGs | 2 or 3 |
+| [Kdenlive](https://github.com/KDE/kdenlive) | Cut, mix and compare alternate openings | 2 or 3 |
+| [Audacity](https://github.com/audacity/audacity) | Record dialogue and clean up sound effects | 2 or 3 |
+| [Blender](https://github.com/blender/blender) | Stage perspective shots and draw with Grease Pencil | 3 |
+| [ComfyUI](https://github.com/Comfy-Org/ComfyUI) | Optional background concepts with separately licensed models | 3 |
+| [Storytools](https://github.com/Pullusb/storytools) | Board camera angles | Blender Get Extensions |
+| [NijiGPen](https://github.com/chsh2/nijiGPen) | Assist Grease Pencil line and fill work | Check Blender compatibility at the project page |
+| [Rhubarb](https://github.com/DanielSWolf/rhubarb-lip-sync/releases) | Time mouth drawings from voice | Optional Windows release |
+| [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN/releases) | Upscale a background before compositing | Optional portable release |
+
 ## Render
 
 Extract the entire ZIP. On Windows x64 install Node.js 24 LTS and double-click Render.cmd. The first installation needs internet. On Linux or macOS use npm ci --ignore-scripts then npm run render. Run npm run preview for 540 × 960. Move an existing output before rendering again. The full export is reel.mp4 at 1080 × 1920. Use FFMPEG_PATH to select your own recent FFmpeg executable. Use trusted local media.
@@ -25,8 +48,28 @@ Edit reel.json. Each shot has a duration in seconds, start and end zoom, optiona
 }
 ```
 
-Export transparent full-frame PNGs from Krita or Blender Grease Pencil into art/hero with zero-padded names such as 0001.png. The sequence restarts per shot and loops. Use matching 9:16 canvases. Offsets x and y and movements dx and dy are in 1080 × 1920 coordinates. Keep captions short. Set audio in reel.json to a local file such as art/voice.wav to include mixed sound. No audio is supplied.
+Export transparent full-frame PNGs from Krita or Blender Grease Pencil into art/hero with zero-padded names such as 0001.png. The sequence restarts per shot and loops by default. Set `"loop":false` on a layer to hold its final drawing. Use matching 9:16 canvases. Offsets x and y and movements dx and dy are in 1080 × 1920 coordinates. Keep captions short. Set audio in reel.json to a local file such as art/voice.wav to include mixed sound. No audio is supplied.
 
-## Optional GitHub publication
+## Dialogue
 
-Run Publish.cmd with Git for Windows and sign in to the target account through Git Credential Manager. Review the seven files before publishing. This creates only the public reels-studio branch on nanaruto10142-ops/anime. It uses an empty expected reference to reject an existing branch and verifies the remote commit. It leaves a temporary Git directory in Windows TEMP. No tokens belong in these files. Installing dependencies and rendering happen on the computer running Render.cmd, independently of GitHub.
+From reel-studio, use the extracted Rhubarb executable on your PATH with a voice-only WAV. Run `rhubarb -f json -o art/cues.json art/voice.wav`. For non-English dialogue try the phonetic recognizer with `-r phonetic`. Review timing by ear. Set audio to art/voice.wav or a mix with identical timing. Draw transparent full-frame mouth poses A.png through H.png and X.png (rest) under art/mouth. Place this layer over a matching face with the same transform.
+
+```json
+{"folder":"art/mouth","mouthCues":"art/cues.json","offsetSeconds":0}
+```
+
+Cues follow the full track across cuts. Positive offset delays the poses. Render a moving or turning head in the animation app first if the mouth position changes. Run `node --test timing.test.mjs` to check timing.
+
+## First original shot plan
+
+Try a 12-second loop called Last Train. Animate at 12 drawings per second on a 24 fps timeline. Hold the anticipation, then spend extra drawings on the impact.
+
+| Seconds | Visual | Sound |
+| --- | --- | --- |
+| 0–1 | A commuter blinks. Their reflection keeps staring. | A single relay click |
+| 1–4 | Track the train lights across the face and keep the reflection one pose behind. | Quiet wheels on rails |
+| 4–7 | The reflection mouths “Get off.” Hold on the real face. | A close whisper |
+| 7–10 | The doors open onto the same carriage. The reflection steps out. | Door chime, then silence |
+| 10–12 | A passing pillar covers the frame. Match the first eye pose. | Bring the wheels back before the loop |
+
+Compare a second cut that starts at the door reveal. Keep the rest of the edit consistent. Compare watch time, completion, replays and shares before choosing the next opening.

@@ -1,0 +1,9 @@
+node_modules/
+art/*
+!art/.gitkeep
+*.mp4
+*.wav
+*.mov
+*.blend*
+*.safetensors
+.env*

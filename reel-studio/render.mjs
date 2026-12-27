@@ -1,3 +1,4 @@
+import {prepareLayer,framePath} from './timing.mjs';
 import { animate } from 'animejs';
 import { createCanvas, loadImage } from '@napi-rs/canvas';
 import { createNoise2D } from 'simplex-noise';
@@ -74,6 +75,10 @@ for(const s of shots){
  if(!(s.frames>0))throw Error('Invalid shot length');
  total+=s.frames;
  for(const l of s.layers){
+   if(l.mouthCues){
+     prepareLayer(l,JSON.parse(readFileSync(l.mouthCues,'utf8')));
+     continue;
+   }
    l.files=l.folder?readdirSync(l.folder).filter(f=>/\.png$/i.test(f)).sort().map(f=>l.folder+'/'+f):[l.file];
    if(!l.files.length)throw Error('Empty animation folder');
  }
@@ -95,7 +100,7 @@ for(const s of shots){
    ctx.save();ctx.translate(540,960);ctx.scale(z,z);ctx.translate(-540,-(s.focusY??960));
    if(!s.layers.length)scene(t);
    for(const l of s.layers){
-     const path=l.files[Math.floor(i*(l.fps||12)/fps)%l.files.length];
+     const path=framePath(l,i/fps,t);
      if(path!==l.current){l.img=await loadImage(readFileSync(path));l.current=path}
      const img=l.img,scale=Math.max(1080/img.width,1920/img.height)*(l.scale||1),w=img.width*scale,h=img.height*scale;
      ctx.drawImage(img,540-w/2+(l.x||0)+p.n*(l.dx||0),960-h/2+(l.y||0)+p.n*(l.dy||0),w,h)
