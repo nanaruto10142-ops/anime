@@ -1,0 +1,9 @@
+{
+  "fps": 30,
+  "audio": "",
+  "shots": [
+    {"seconds": 1.6, "caption": "THE SUN BLINKED.", "zoom": [1.45,1.06], "layers": []},
+    {"seconds": 1.4, "caption": "ONCE.", "zoom": [2.3,2], "focusY": 555, "layers": []},
+    {"seconds": 3, "caption": "THEN IT SAW US.", "zoom": [1,1.14], "layers": []}
+  ]
+}
