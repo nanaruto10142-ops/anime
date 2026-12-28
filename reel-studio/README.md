@@ -1,5 +1,43 @@
 # Ink Reels
 
+## Character animation
+
+This branch links 17 source projects. The ten core projects are listed below. Setup.cmd covers the original Windows apps only. Optional tools have separate dependencies, models and licenses. No automatic downloads of models or custom node execution are enabled.
+
+| Extra source | Use |
+| --- | --- |
+| [VRM Add-on for Blender](https://github.com/saturday06/VRM-Addon-for-Blender/releases) | Import the same original rigged character into each shot for consistent proportions and materials |
+| [MediaPipe](https://github.com/google-ai-edge/mediapipe) | Capture a single performer's body landmarks |
+| [TripoSR](https://github.com/VAST-AI-Research/TripoSR) | Prototype background props from a reference |
+| [Krita AI Diffusion](https://github.com/Acly/krita-ai-diffusion) | Refine painted backgrounds |
+| [ControlNet preprocessors](https://github.com/Fannovel16/comfyui_controlnet_aux) | Prepare pose and depth guides |
+| [AnimateDiff Evolved](https://github.com/Kosinkadink/ComfyUI-AnimateDiff-Evolved) | Experiment with short motion studies in ComfyUI |
+| [RIFE NCNN Vulkan](https://github.com/nihui/rife-ncnn-vulkan) | Optional interpolation within shots. Inspect fast cuts for artifacts |
+
+### Download only the source you need
+
+In a fresh terminal with Git and Python 3.11 installed, run the following commands. Skip the clone if already on this branch. The last command is an example. Use the exact names from the listing. This fetches code and checks the revision. Use release packages for Blender add-ons.
+
+```
+git clone --single-branch --branch ink-motion-3d --filter=blob:none https://github.com/nanaruto10142-ops/anime.git
+cd anime
+python reel-studio/sources.py
+python reel-studio/sources.py VRM-Addon-for-Blender
+```
+
+### Transfer a performance
+
+Work outside the public repository for personal footage. Use a dedicated Python environment with mediapipe and OpenCV, a [Pose Landmarker task model](https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker), and Blender on PATH. Export a constant-frame-rate clip showing one full body. Save a clean upright character in a T pose with applied transforms, no animation or constraints and a forward-kinematics armature. Copy bones.json and change the values to the exact bone names in that character. The example assumes the armature object is called Armature.
+
+From reel-studio/motion3d run these commands with your own local paths.
+
+```
+python assets.py capture C:/Shots/take.mp4 C:/Shots/pose.task C:/Shots/take.json
+blender -b C:/Shots/hero.blend --python-exit-code 1 -P transfer.py -- Armature C:/Shots/take.json C:/Shots/bones.json C:/Shots/shot.blend
+```
+
+This bakes eight limb directions while preserving bone lengths. It leaves root travel, torso, wrist twist, foot planting and facial acting for the animator. Review left and right, occlusions and motion between sparse frames. For a synthetic check run `blender -b --factory-startup --python-exit-code 1 -P test_transfer.py`.
+
 This is a vertical compositor for original animation. It combines Anime.js 5.1 camera easing, Canvas drawing, simplex-noise scenery and FFmpeg CPU encoding. It includes a six-second silent eclipse demo. You supply character drawings or animation frames, dialogue and any music you have rights to use. It does not generate character performances or post to Instagram.
 
 ## Windows 11 quick start
@@ -8,7 +46,7 @@ Download the ink-reels branch ZIP, extract it and enter reel-studio. Run Setup.c
 
 Run Render.cmd to check the eclipse demo. For your first original reel, duplicate the folder without node_modules or exports. On an 8 GB GPU, preview one shot at a time at half resolution, close other GPU-intensive apps and reserve full resolution for the final cut. The compositor uses CPU encoding.
 
-## Ten source repositories
+## Core source repositories
 
 The sources directory contains pinned Git submodules. GitHub ZIP downloads omit the submodule contents. The renderer works without them. To inspect one source checkout from a Git clone on this branch, run `git submodule update --init --depth 1 -- reel-studio/sources/storytools` from the root. Each project has its own license.
 

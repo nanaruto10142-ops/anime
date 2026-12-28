@@ -28,3 +28,24 @@
 [submodule "reel-studio/sources/storytools"]
 	path = reel-studio/sources/storytools
 	url = https://github.com/Pullusb/storytools.git
+[submodule "reel-studio/sources/VRM-Addon-for-Blender"]
+	path = reel-studio/sources/VRM-Addon-for-Blender
+	url = https://github.com/saturday06/VRM-Addon-for-Blender.git
+[submodule "reel-studio/sources/mediapipe"]
+	path = reel-studio/sources/mediapipe
+	url = https://github.com/google-ai-edge/mediapipe.git
+[submodule "reel-studio/sources/TripoSR"]
+	path = reel-studio/sources/TripoSR
+	url = https://github.com/VAST-AI-Research/TripoSR.git
+[submodule "reel-studio/sources/krita-ai-diffusion"]
+	path = reel-studio/sources/krita-ai-diffusion
+	url = https://github.com/Acly/krita-ai-diffusion.git
+[submodule "reel-studio/sources/comfyui_controlnet_aux"]
+	path = reel-studio/sources/comfyui_controlnet_aux
+	url = https://github.com/Fannovel16/comfyui_controlnet_aux.git
+[submodule "reel-studio/sources/ComfyUI-AnimateDiff-Evolved"]
+	path = reel-studio/sources/ComfyUI-AnimateDiff-Evolved
+	url = https://github.com/Kosinkadink/ComfyUI-AnimateDiff-Evolved.git
+[submodule "reel-studio/sources/rife-ncnn-vulkan"]
+	path = reel-studio/sources/rife-ncnn-vulkan
+	url = https://github.com/nihui/rife-ncnn-vulkan.git

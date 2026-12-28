@@ -1,0 +1,6 @@
+{
+  "11-13": "upper_arm.L", "13-15": "forearm.L",
+  "12-14": "upper_arm.R", "14-16": "forearm.R",
+  "23-25": "thigh.L", "25-27": "shin.L",
+  "24-26": "thigh.R", "26-28": "shin.R"
+}
