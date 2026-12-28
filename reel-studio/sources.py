@@ -24,7 +24,7 @@ if __name__ == '__main__':
         if missing:
             parser.error('Unknown source: '+', '.join(sorted(missing)))
         if not (root/'.git').exists():
-            parser.error('Fetch requires a Git clone of ink-motion-3d, not the ZIP.')
+            parser.error('Fetch requires a Git clone of ink-studio, not the ZIP.')
         for name in args.names:
             path = paths[name]
             expected = git('rev-parse','HEAD:'+path)
@@ -32,3 +32,4 @@ if __name__ == '__main__':
             if git('-C',path,'rev-parse','HEAD') != expected:
                 raise SystemExit('Revision mismatch for '+name)
             print(name, expected)
+

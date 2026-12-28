@@ -1,5 +1,7 @@
 # Ink Reels
 
+[Windows setup, generation, credit estimates and tool commands](STUDIO.md)
+
 [Finish exported clips offline](finish/README.md) with the Windows drag-and-drop launcher or Python. Join footage from Flow, Happy Oyster recordings and local renders as a vertical MP4.
 
 ## Character animation
@@ -21,7 +23,7 @@ This branch links 17 source projects. The ten core projects are listed below. Se
 In a fresh terminal with Git and Python 3.11 installed, run the following commands. Skip the clone if already on this branch. The last command is an example. Use the exact names from the listing. This fetches code and checks the revision. Use release packages for Blender add-ons.
 
 ```
-git clone --single-branch --branch ink-motion-3d --filter=blob:none https://github.com/nanaruto10142-ops/anime.git
+git clone --single-branch --branch ink-studio --filter=blob:none https://github.com/nanaruto10142-ops/anime.git
 cd anime
 python reel-studio/sources.py
 python reel-studio/sources.py VRM-Addon-for-Blender
