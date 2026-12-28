@@ -111,6 +111,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='action',required=True)
     sub.add_parser('check')
+    sub.add_parser('colab').add_argument('params', nargs=argparse.REMAINDER)
     cost = sub.add_parser('quote')
     cost.add_argument('provider',choices=PROVIDERS)
     cost.add_argument('seconds',type=int)
@@ -128,6 +129,9 @@ def main():
     gen.add_argument('--fps',type=int,default=12)
     gen.add_argument('--run-local',action='store_true')
     a = parser.parse_args()
+    if a.action=='colab':
+        import colab_bridge
+        return colab_bridge.main(a.params)
     if a.action=='check':
         return check()
     if a.action=='quote':

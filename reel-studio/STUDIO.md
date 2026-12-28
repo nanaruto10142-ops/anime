@@ -36,3 +36,15 @@ Only run trusted local graphs. The launcher rejects nodes marked as API nodes, b
 - Install nijiGPen, Storytools and VRM in Blender, AI Diffusion in Krita, ControlNet Aux and AnimateDiff Evolved in ComfyUI using compatible host releases. The check lists their intended hosts and checks Git revisions only. Verify activation in each host.
 - Fetch requires a Git clone of ink-studio and downloads selected pinned sources only. See README for dependency details.
 - Run python -m unittest test_studio for local checks. The generation test simulates ComfyUI and uses real FFmpeg.
+
+## Google Colab
+
+[Open Ink Studio in Colab](https://colab.research.google.com/github/nanaruto10142-ops/anime/blob/ink-studio/reel-studio/InkStudio.ipynb) for a hardware check and CPU video assembly. Opening alone does not request a runtime. Running a cell can consume resources.
+
+For Codex or a terminal, install the [official Google Colab CLI](https://github.com/googlecolab/google-colab-cli) with `uv tool install google-colab-cli`. Sign in through the CLI when prompted. Browser sign-in is separate. Run from reel-studio.
+
+    python studio.py colab open
+    python studio.py colab sessions
+    python studio.py colab run gpu_check.py --gpu T4
+
+The last command is a local syntax check and preview. Only after checking the account, unit balance and GPU cost, append `--approve-runtime` to submit. The CLI requests a temporary VM and releases it on completion. Verify sessions after interruptions. This sends the selected Python script to Google. Use only trusted self-contained jobs, without embedded credentials. Local files and models are not transferred automatically. Save remote artifacts before the job exits. This does not run GPT weights on Colab.
