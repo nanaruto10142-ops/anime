@@ -1,5 +1,7 @@
 # Ink Reels
 
+[Finish exported clips offline](finish/README.md) with the Windows drag-and-drop launcher or Python. Join footage from Flow, Happy Oyster recordings and local renders as a vertical MP4.
+
 ## Character animation
 
 This branch links 17 source projects. The ten core projects are listed below. Setup.cmd covers the original Windows apps only. Optional tools have separate dependencies, models and licenses. No automatic downloads of models or custom node execution are enabled.
