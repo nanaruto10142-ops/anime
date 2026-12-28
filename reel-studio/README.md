@@ -1,8 +1,21 @@
 # Ink Reels
 
+## Windows motion setup
+
+Extract the entire ink-motion-3d branch ZIP. In reel-studio, double-click **MotionSetup.cmd**. Use Windows 11 x64 with App Installer (WinGet) and internet access. Review installation prompts. This installs missing Python 3.11 and Blender, creates an isolated environment under %LOCALAPPDATA%\\InkReels\\Motion and verifies the downloaded MediaPipe Lite pose model. It tests Blender limb transfer and runs pose inference on a blank frame. It leaves existing footage alone. The separate Setup.cmd option 3 is optional for drawing, editing and ComfyUI.
+
+After setup passes, open Command Prompt in reel-studio. Replace the video and output paths below with your own. Use a fresh output filename and a video showing one person.
+
+```bat
+set "M=%LOCALAPPDATA%\InkReels\Motion"
+"%M%\venv311\Scripts\python.exe" motion3d\assets.py capture "C:\Shots\take.mp4" "%M%\pose_landmarker_lite.task" "C:\Shots\take.json"
+```
+
+Use the resulting JSON with the transfer instructions below. The character rig and bone map are supplied by the artist.
+
 ## Character animation
 
-This branch links 17 source projects. The ten core projects are listed below. Setup.cmd covers the original Windows apps only. Optional tools have separate dependencies, models and licenses. No automatic downloads of models or custom node execution are enabled.
+This branch links 17 source projects. The ten core projects are listed below. Setup.cmd covers the original Windows apps only. Optional tools have separate dependencies, models and licenses. MotionSetup.cmd fetches only the pose model. Generative model weights are separate.
 
 | Extra source | Use |
 | --- | --- |
