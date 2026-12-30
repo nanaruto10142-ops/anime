@@ -154,7 +154,7 @@ for f in range(1,121):
             q=neck+V((-t*(1.52+i*.37+.55*sin(pi*strike)),.16*t+.085*sin(t*9+f*.12)*t,t*(.15-.37*i+.23*sin(t*7-f*.18+i)+.3*wind)))
             link('Silk%d.%d'%(i,j),p,q,.064*(1-t)+.007,ribbon,.06*(1-t)+.009,5)
             p=q
-    theta=.22+2.16*wind-3.11*strike+.49*recover
+    theta=.22+2.16*wind-3.11*strike+.49*recover+.19*smooth((f-54)/4)*(1-smooth((f-71)/16))
     direction=V((cos(theta),-.16,sin(theta))).normalized()
     hand=neck+V((.32-.52*wind+.79*strike-.24*recover,-.41,-.32+.61*wind-.64*strike+.16*recover))
     for side in [-1,1]:
@@ -248,3 +248,4 @@ for area in b.context.screen.areas:
         area.spaces.active.overlay.show_overlays=False
 s.render.filepath="//frames/"
 b.ops.wm.save_as_mainfile(filepath=str(out/'Ember-Gate.blend'),compress=True)
+
